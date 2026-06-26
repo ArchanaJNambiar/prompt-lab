@@ -18,19 +18,6 @@ Developed as a capstone project for the **Google Kaggle 5-Day AI Agents Intensiv
 * 📈 **Interactive Benchmarks**: Displays response comparisons side-by-side and visualizes average evaluations in an outlines-filled SVG bar chart resembling architectural blueprints.
 * 🔑 **Dual-Mode execution**: Syncs your Google AI Studio API key via secure browser cache (shared with the Task Catalyst companion app) or falls back to an interactive sandbox simulator for instant testing.
 ---
-## 🎨 Visual Aesthetic
-PromptLab features a custom **Archival Dark Editorial** layout:
-* **Tactile Canvas**: A dark charcoal workspace backdrop (`#121110`) styled with a subtle print-shop grid texture.
-* **Obsidian Sheet Panels**: Panels and card interfaces resemble stacked cards of heavy obsidian paper (`#1c1a18`) with deep card borders.
-* **Alabaster Inks**: Clean typography printed in soft alabaster cream (`#eae6df`) and silver gray (`#8e877e`).
-* **Vibrant Archival Accents**: High-contrast, silk-screened ink accent swatches (Crimson, Prussian Indigo, Terracotta, Sage Green, and Plum) configured directly from the settings menu.
-* **Filing-Card Tabs**: A left-aligned tabbed navigation system that eliminates screen congestion, sliding between workspaces with clean layout transitions.
----
-## 📂 File Structure
-* 📄 **`index.html`**: Structured semantic markup defining the tab sections, input fields, test case manager, split scorecard blocks, and modal overlays.
-* 🎨 **`styles.css`**: Defines typography rules (Playfair Display and Lora), the warm charcoal grid design system, flat button stamp effects, and responsiveness rules.
-* ⚙️ **`app.js`**: Controls the local state engine, version history stack, audio synthesizers, Gemini API communications, and SVG chart animations.
----
 ## 🚀 Getting Started
 PromptLab requires no local servers, package managers, or build setups. 
 1. Download or clone this repository.
