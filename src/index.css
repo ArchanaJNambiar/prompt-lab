@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Dynamically alias rose colors to the selected active accent variable */
+  --color-rose-600: var(--accent-primary);
+  --color-rose-500: var(--accent-primary-hover);
+  --color-rose-950: var(--accent-primary-glow);
+}
+
+/* ==========================================================================
+   DYNAMIC DESIGN SYSTEM & VARIABLES (OBSIDIAN EDITORIAL LABS)
+   ========================================================================== */
+:root {
+  --accent-primary: #e11d48;
+  --accent-primary-glow: rgba(225, 29, 72, 0.15);
+  --accent-primary-hover: #fb7185;
+}
+
+/* Theme selector handlers with rich depth glows */
+body.theme-coral-peach {
+  --accent-primary: #ff7a59;
+  --accent-primary-glow: rgba(255, 122, 89, 0.16);
+  --accent-primary-hover: #ff9478;
+
+  --color-rose-600: #ff7a59;
+  --color-rose-500: #ff9478;
+  --color-rose-950: rgba(255, 122, 89, 0.16);
+}
+body.theme-sky-blue {
+  --accent-primary: #06b6d4;
+  --accent-primary-glow: rgba(6, 182, 212, 0.16);
+  --accent-primary-hover: #22d3ee;
+
+  --color-rose-600: #06b6d4;
+  --color-rose-500: #22d3ee;
+  --color-rose-950: rgba(6, 182, 212, 0.16);
+}
+body.theme-eucalyptus-mint {
+  --accent-primary: #10b981;
+  --accent-primary-glow: rgba(16, 185, 129, 0.16);
+  --accent-primary-hover: #34d399;
+
+  --color-rose-600: #10b981;
+  --color-rose-500: #34d399;
+  --color-rose-950: rgba(16, 185, 129, 0.16);
+}
+body.theme-lavender-mist {
+  --accent-primary: #a855f7;
+  --accent-primary-glow: rgba(168, 85, 247, 0.16);
+  --accent-primary-hover: #c084fc;
+
+  --color-rose-600: #a855f7;
+  --color-rose-500: #c084fc;
+  --color-rose-950: rgba(168, 85, 247, 0.16);
+}
+body.theme-terracotta {
+  --accent-primary: #f97316;
+  --accent-primary-glow: rgba(249, 115, 22, 0.16);
+  --accent-primary-hover: #fb923c;
+
+  --color-rose-600: #f97316;
+  --color-rose-500: #fb923c;
+  --color-rose-950: rgba(249, 115, 22, 0.16);
+}
+body.theme-sunshine-yellow {
+  --accent-primary: #f59e0b;
+  --accent-primary-glow: rgba(245, 158, 11, 0.16);
+  --accent-primary-hover: #fbbf24;
+
+  --color-rose-600: #f59e0b;
+  --color-rose-500: #fbbf24;
+  --color-rose-950: rgba(245, 158, 11, 0.16);
+}
+body.theme-forest-green {
+  --accent-primary: #22c55e;
+  --accent-primary-glow: rgba(34, 197, 94, 0.16);
+  --accent-primary-hover: #4ade80;
+
+  --color-rose-600: #22c55e;
+  --color-rose-500: #4ade80;
+  --color-rose-950: rgba(34, 197, 94, 0.16);
+}
+
+/* Reset baseline & ambient layout gradients */
+body {
+  background-color: #0b0a09;
+  color: #f5f4f0;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease;
+}
+
+/* Elegant shifting aurora background glares */
+body::before {
+  content: "";
+  position: absolute;
+  top: -8%;
+  left: 15%;
+  width: 70%;
+  height: 45%;
+  background: radial-gradient(circle, var(--accent-primary-glow) 0%, transparent 65%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(90px);
+  animation: floatAmbient 12s ease-in-out infinite alternate;
+  transition: background 0.4s ease;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  bottom: -5%;
+  right: 10%;
+  width: 45%;
+  height: 35%;
+  background: radial-gradient(circle, rgba(120, 110, 95, 0.05) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+@keyframes floatAmbient {
+  0% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(12px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Cohesive scrollbars design */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0c0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #232120;
+  border-radius: 3px;
+  transition: background 0.25s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Selection aesthetics */
+::selection {
+  background-color: var(--accent-primary);
+  color: #0d0c0b;
+}
+
+/* Input textareas and focus states glow */
+textarea:focus, select:focus, input:focus {
+  box-shadow: 0 0 16px var(--accent-primary-glow), inset 0 0 4px rgba(0,0,0,0.5);
+  border-color: var(--accent-primary) !important;
+}
+
+/* Custom transitions and dynamic states */
+button, select, textarea, input, li, nav button {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
